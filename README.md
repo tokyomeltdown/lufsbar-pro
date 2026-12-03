@@ -1,7 +1,5 @@
 # LUFSBar Pro
 
-**The meter, right where you look.**
-
 Read whatever your Mac is playing in LUFS, True Peak and VU, beside the notch or in the menu bar. You can also insert up to five Audio Units into that sound and measure what comes out of them. No virtual audio device to install, nothing to route.
 
 → **[Download the free trial](https://github.com/tokyomeltdown/lufsbar-pro/releases/latest/download/LUFSBarPro.pkg)** — 14 days, every feature, no watermark, no account needed

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUFSBar Pro — The meter, right where you look</title>
-<meta name="description" content="Your Mac's audio, in LUFS and VU. You can insert up to five Audio Units, too. macOS 14.4+, $13.">
-<meta name="theme-color" content="#0e1012">
+<title>LUFSBar Pro — your Mac's audio in LUFS and VU</title>
+<meta name="description" content="LUFSBar Pro shows your Mac's audio in LUFS and VU, by the notch or in the menu bar, and runs up to five Audio Units on it. macOS 14.4 or later. $13.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://tokyomeltdown.github.io/lufsbar-pro/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LUFSBar Pro — The meter, right where you look">
-<meta property="og:description" content="Your Mac's audio, in LUFS and VU. You can insert up to five Audio Units, too.">
+<meta property="og:title" content="LUFSBar Pro — your Mac's audio in LUFS and VU">
+<meta property="og:description" content="Your Mac's audio in LUFS and VU, by the notch or in the menu bar.">
 <meta property="og:url" content="https://tokyomeltdown.github.io/lufsbar-pro/">
 <meta property="og:image" content="https://tokyomeltdown.github.io/lufsbar-pro/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,19 +18,17 @@
 <meta property="og:image:alt" content="LUFSBar Pro">
 <meta property="og:site_name" content="tokyomeltdown">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LUFSBar Pro — The meter, right where you look">
-<meta name="twitter:description" content="Your Mac's audio, in LUFS and VU. You can insert up to five Audio Units, too.">
+<meta name="twitter:title" content="LUFSBar Pro — your Mac's audio in LUFS and VU">
+<meta name="twitter:description" content="Your Mac's audio in LUFS and VU, by the notch or in the menu bar.">
 <meta name="twitter:image" content="https://tokyomeltdown.github.io/lufsbar-pro/og-image.png">
 <link rel="icon" href="icon.png">
 <style>
-/* The same family as the hub and EQ Mirror: hairline grid, small spaced-out
-   mono labels, plain buttons, one accent. The ground is dark because the
-   product is the black panel under the notch. */
+/* A product page: the app's own panel first, then what it does beside what it
+   costs. The ground is black because the panel under the notch is. */
 :root{
-  --bg:#0e1012; --ink:#eceef0; --sub:#a3a9b0; --muted:#7d848c; --line:rgba(236,238,240,.12); --grid:rgba(236,238,240,.045);
-  --drop:#000; --ok:#31d158; --warn:#f5b748;
+  --bg:#000; --ink:#f5f5f7; --sub:#a1a1a6; --muted:#7c7c82; --line:rgba(245,245,247,.14); --grid:rgba(245,245,247,.035);
+  --stage:#17191c;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -41,569 +39,165 @@ body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webki
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-/* Every string is present twice; one class on <body> picks the language. */
-.en,.ja{display:none}
-body.lang-en .en{display:initial} body.lang-ja .ja{display:initial}
-body.lang-en .blk.en,body.lang-ja .blk.ja{display:block}
-
-.k{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------------- top bar ---------------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(14,16,18,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .top .inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:-.01em}
-.brand img{width:22px;height:22px;border-radius:5px;border:1px solid rgba(255,255,255,.16)}
+.brand img{width:24px;height:24px;border-radius:6px}
 .brand b{font-weight:700}
-.right{display:flex;align-items:center;gap:12px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:5px 11px;cursor:pointer}
-.lang button.on{background:var(--ink);color:var(--bg);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:10px 20px;white-space:nowrap;transition:background .3s,box-shadow .3s,transform .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:10px 20px;white-space:nowrap;transition:background .2s}
 .btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{box-shadow:0 12px 36px -10px rgba(49,209,88,.55)}
-.btn.ghost{border:1px solid rgba(236,238,240,.28);color:var(--ink)}
-.btn.ghost:hover{background:rgba(236,238,240,.08)}
+.btn.solid:hover{background:#d2d2d7}
+.btn.ghost{border:1px solid rgba(245,245,247,.3);color:var(--ink)}
+.btn.ghost:hover{background:rgba(245,245,247,.08)}
 .btn.big{font-size:16px;padding:14px 26px}
 
-/* ---------------- hero ---------------- */
-.hero{padding:96px 0 40px}
-.hero h1{font-size:clamp(34px,6.2vw,68px);line-height:1.04;font-weight:700;letter-spacing:-.03em;margin:18px 0 20px;max-width:14ch}
-/* Breaks only between the two phrases. */
-.nw{display:inline-block}
-body.lang-ja .hero h1{max-width:none;font-size:clamp(28px,5.4vw,56px);line-height:1.18;letter-spacing:-.01em}
-.hero p.lede{color:var(--sub);font-size:clamp(17px,2vw,20px);max-width:36em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.fine{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:16px}
+/* ---------------- name and panel ---------------- */
+.head{padding:72px 0 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head h1{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.035em;margin-top:14px}
+.head p{color:var(--sub);font-size:clamp(17px,2vw,19px);margin-top:14px;max-width:32em}
+/* The panel hangs from the top edge of the screen, as it does under the notch.
+   The stage is only a lighter ground so the black panel reads against it. */
+.shot{margin:0}
+.stage{background:var(--stage);border-radius:14px;box-shadow:0 0 0 1px var(--line);display:flex;justify-content:center;padding:0 20px 56px;overflow:hidden}
+.stage img{display:block;width:100%;height:auto}
+.shot.hero .stage img{max-width:680px}
+.shot.small .stage{padding-bottom:36px}
+.shot.small .stage img{max-width:460px}
+.shot figcaption{margin-top:10px;font-size:12.5px;color:var(--muted)}
 
-/* ---------------- the demo: a menu bar and the notch, which opens into the panel ---------------- */
-.demo{margin:56px 0 0}
-.screen{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:360px;background:radial-gradient(120% 140% at 50% 0%,#23272c 0%,#15181b 60%,#111316 100%)}
-.menubar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(255,255,255,.07);font-size:12px;color:#c9ced4}
-.menubar .apps span{margin-right:16px}
-.menubar .apps span:first-child{font-weight:700}
-.menubar .apps{transition:opacity .2s}
-.screen.crowded .menubar .apps{opacity:0}
-.menubar .status{font-family:var(--mono);font-size:11px;color:#9aa1a8}
-.menubar .items{display:flex;align-items:center;gap:14px}
-/* The reading as a menu bar item, for a Mac without a notch or with In notch off. */
-.mbitem{display:none;background:none;border:0;color:#eceef0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;font-weight:600;padding:2px 6px;border-radius:4px;cursor:pointer;white-space:nowrap}
-.mbitem:hover{background:rgba(255,255,255,.12)}
-.screen.menu .mbitem{display:block}
-/* One black shape, centred on the camera: closed it is the strip around the
-   notch with the reading to the left of the camera; open it grows down and
-   out into the panel. Where it sits is set from script. */
-.drop{position:absolute;top:0;left:0;z-index:3;background:var(--drop);color:#f2f3f5;overflow:hidden;
-  width:120px;height:30px;border-radius:0 0 12px 12px;
-  transition:left .45s var(--ease),width .45s var(--ease),height .45s var(--ease),border-radius .45s var(--ease)}
-.drop.open{border-radius:0 0 26px 26px}
-/* Out of the notch, the same panel is a window of its own under the menu bar,
-   rounded all round with a hairline edge, as the app's floating panel. */
-.drop.float{top:42px;transition:none;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.5)}
-.drop.float .pill{display:none}
-/* The small outward flare where the black shape meets the top of the screen,
-   at both ends, as NotchExtensionShape draws it (topFlare). Placed from script
-   beside the shape and moved with it. */
-.ear{position:absolute;top:0;z-index:3;width:6px;height:6px;pointer-events:none;transition:left .45s var(--ease)}
-.ear.l{background:radial-gradient(circle at 0 100%,transparent 5.5px,var(--drop) 6px)}
-.ear.r{background:radial-gradient(circle at 100% 100%,transparent 5.5px,var(--drop) 6px)}
-.screen.menu .ear{display:none}
-.drop.float:not(.open){visibility:hidden}
-.pill{position:absolute;inset:0 0 auto 0;height:30px;display:flex;align-items:center;justify-content:flex-start;padding-left:12px;width:100%;background:none;border:0;color:#fff;
-  font-family:var(--mono);font-size:12.5px;cursor:pointer;transition:opacity .2s}
-.drop.open .pill{opacity:0;visibility:hidden;pointer-events:none;transition:none}
-.panel{width:620px;padding:10px 20px 16px;opacity:0;transition:opacity .25s;pointer-events:none}
-.drop.open .panel{opacity:1;pointer-events:auto;transition-delay:.15s}
-.ph{display:flex;justify-content:space-between;align-items:center;height:26px;margin-bottom:8px}
-.ph .title{background:none;border:0;color:#d9dde1;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0}
-.ph .title:hover{color:#fff}
-.ph .icons{color:#8b9096;font-size:14px;letter-spacing:.5em}
-.ph .acts{display:flex;align-items:center;gap:8px}
-.gauge{display:flex;align-items:center;justify-content:center;width:24px;height:20px;border:0;border-radius:4px;background:none;color:#8b9096;cursor:pointer;padding:0}
-.gauge:hover{background:rgba(255,255,255,.14)}
-.gauge.on{background:rgba(255,255,255,.18);color:#fff}
-.gauge svg{width:14px;height:14px}
-/* The VU meters lie over the targets and the bar, in exactly their room, as
-   in the app: switching does not change the panel's height. */
-.detail{position:relative}
-.detail.vu .tg,.detail.vu .st{visibility:hidden}
-.vus{position:absolute;left:0;right:0;top:10px;bottom:0;display:none;gap:10px;align-items:center}
-.detail.vu .vus{display:flex}
-/* Held to a meter's shape where the room is taller than that (at phone width
-   the targets row wraps and the room grows). */
-.vum{flex:1;min-width:0;aspect-ratio:2.1;max-height:100%;border-radius:7px;padding:2px;background:linear-gradient(#34383d,#1c1e21);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05)}
-.face{position:relative;width:100%;height:100%;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 3px rgba(0,0,0,.35)}
-.face svg{position:absolute;inset:0;width:100%;height:100%}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 20% -35%,rgba(255,255,255,.12),rgba(255,255,255,.04) 40%,transparent 75%)}
-.needle{filter:drop-shadow(1.2px 1.6px 1.2px rgba(0,0,0,.28))}
-.pbody{display:grid;grid-template-columns:1fr 132px;gap:22px}
-.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}
-.r .t{font-size:10px;font-weight:600;color:#8b9096}
-.r .v{font-family:var(--mono);font-size:21px;font-weight:500;letter-spacing:-.02em;white-space:pre}
-.r .u{font-size:9px;color:#8b9096}
-.r .u b{font-family:var(--mono);font-weight:500;margin-left:4px}
-.tg{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.tg .lbl,.st .lbl,.rack .lbl{font-size:10px;color:#8b9096}
-.tg .grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-family:var(--mono);font-size:10.5px;margin-top:4px;row-gap:2px}
-.tg .grid .n{color:#a4a9ae;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-.ok{color:var(--ok)} .warn{color:var(--warn)}
-.refs{display:flex;gap:6px}
-.ibtn{background:rgba(255,255,255,.12);border:0;color:#fff;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer}
-.ibtn:hover{background:rgba(255,255,255,.2)}
-.st{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding-top:10px}
-.bar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#2f8f4d,var(--ok));transition:width .3s}
-.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:#6f757b;margin-top:4px}
-.slot{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:5px;padding:5px 8px;margin-top:5px;font-size:11.5px;transition:opacity .3s}
-.slot.empty{background:rgba(255,255,255,.04);height:23px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0;transition:background .3s}
-.slot.empty .dot{background:rgba(255,255,255,.2)}
-.drop.bypassed .slot:not(.empty){opacity:.45}
-.drop.bypassed .slot:not(.empty) .dot{background:rgba(255,255,255,.35)}
-.pf{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
-.seg{display:flex;gap:2px;padding-right:10px;margin-right:2px;border-right:1px solid rgba(255,255,255,.12)}
-.seg button{background:none;border:0;color:#8b9096;font-family:var(--mono);font-size:11px;font-weight:600;width:24px;height:22px;border-radius:5px;cursor:pointer}
-.seg button.on{background:rgba(255,255,255,.16);color:#fff}
-.chip{font-size:11.5px;color:#d0d4d8;background:rgba(255,255,255,.07);border:0;border-radius:8px;padding:6px 12px;font-family:inherit}
-.chip.on{background:rgba(255,255,255,.13);color:#fff}
-.chip::before{content:"\25CB  ";color:#8b9096}
-.chip.on::before{content:"\2713  ";color:#fff}
-button.chip{cursor:pointer}
-button.chip:hover{background:rgba(255,255,255,.16)}
-#bypass.on{background:var(--ok);color:#06210f}
-#bypass.on::before{color:#06210f}
-.demo .say{display:flex;justify-content:flex-end;margin-top:14px}
+/* ---------------- description beside the purchase box ---------------- */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;margin-top:72px;align-items:start}
+.about h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+.about h2:not(:first-child){margin-top:44px}
+.about p{color:var(--sub);font-size:16px;max-width:36em}
+.about p+p{margin-top:12px}
+.about .shot{margin-top:22px}
 
-/* ---------------- three things ---------------- */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:96px}
-.three>div{padding:28px 24px 30px 0}
-.three>div+div{padding-left:24px;border-left:1px solid var(--line)}
-.three h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:12px 0 8px}
-.three p{color:var(--sub);font-size:14.5px}
+.box{border:1px solid var(--line);border-radius:20px;background:rgba(245,245,247,.04);padding:24px}
+.box .price{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:10px}
+.box .terms{color:var(--sub);font-size:14px;margin-top:10px}
+.box .terms span{white-space:nowrap}
+.box .btn{width:100%;margin-top:18px}
+.box .btn+.btn{margin-top:10px}
+.box .trial{color:var(--sub);font-size:13.5px;margin-top:18px}
+.box dl{margin-top:22px;border-top:1px solid var(--line)}
+.box dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.box dt{color:var(--muted)}
+.box dd a{border-bottom:1px solid rgba(245,245,247,.3)}
+.box dd a:hover{border-color:var(--ink)}
+.box .eula{font-size:12.5px;color:var(--muted);margin-top:14px}
+.box .eula a{border-bottom:1px solid rgba(245,245,247,.25)}
 
-/* ---------------- price ---------------- */
-.buy{padding:96px 0 0;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
-.buy .price{font-size:clamp(56px,8vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:14px}
-.buy ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--sub)}
-.buy .side p{color:var(--sub);font-size:15px;margin-bottom:22px}
+.more{margin:72px 0 0;color:var(--sub);font-size:15px}
+.more a{border-bottom:1px solid rgba(245,245,247,.3)}
+.more a:hover{border-color:var(--ink)}
 
-/* ---------------- spec ---------------- */
-.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:72px}
-.spec>div{padding:24px 20px 26px 0}
-.spec>div+div{padding-left:20px;border-left:1px solid var(--line)}
-.spec .v{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:10px 0 6px}
-.spec p{color:var(--muted);font-size:13.5px}
-
-.free{margin:56px 0 0;color:var(--sub);font-size:15px}
-.free a{border-bottom:1px solid rgba(236,238,240,.35)}
-.free a:hover{border-color:var(--ink)}
-
-footer{margin-top:96px;border-top:1px solid var(--line);padding:30px 0 56px;color:var(--muted);font-size:12.5px;background:rgba(14,16,18,.9)}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:30px 0 56px;color:var(--muted);font-size:12.5px;background:rgba(0,0,0,.9)}
 footer .links{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
 footer a:hover{color:var(--ink)}
 
-@media(max-width:820px){
-  .three,.spec{grid-template-columns:1fr}
-  .three>div,.three>div+div,.spec>div,.spec>div+div{padding:22px 0;border-left:0}
-  .three>div+div,.spec>div+div{border-top:1px solid var(--line)}
-  .buy{grid-template-columns:1fr;gap:12px}
-  .hero{padding-top:64px}
+@media(max-width:860px){
+  .body{grid-template-columns:1fr;gap:40px}
+  .head{padding-top:48px}
 }
-@media(max-width:560px){
-  .pbody{grid-template-columns:1fr}
-  .r .v{font-size:18px}
-  .tg{grid-template-columns:1fr}
-  .menubar .apps{visibility:hidden}
-  .menubar .status{display:none}
-  .brand span{display:none}
+@media(max-width:620px){
   .top .inner{padding:10px 16px}
+  .head .cta{width:100%}
+  .head .cta .btn{width:100%}
+  .stage{padding:0 10px 32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* The first layout is placed, not animated in from the corner. */
-.screen.still *{transition:none!important}
 </style>
 </head>
-<body class="lang-en">
+<body>
 
 <header class="top"><div class="inner">
   <a class="brand" href="./"><img src="icon.png" alt=""><span><b>LUFSBar Pro</b></span></a>
-  <div class="right">
-    <div class="lang"><button id="btn-en" class="on" aria-pressed="true">EN</button><button id="btn-ja" aria-pressed="false">日本語</button></div>
-    <a class="btn solid" href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener"><span class="en">Buy $13</span><span class="ja">購入 $13</span></a>
-  </div>
+  <a class="btn solid" href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener">Buy $13</a>
 </div></header>
 
 <main class="wrap">
 
-<section class="hero">
-  <div class="k"><span class="en">LUFSBar Pro · for macOS</span><span class="ja">LUFSBar Pro · macOS</span></div>
-  <h1><span class="en">The meter, right where you look.</span><span class="ja"><span class="nw">メーターを、</span><span class="nw">すぐそばに。</span></span></h1>
-  <p class="lede">
-    <span class="en">Your Mac's audio, in LUFS and VU.<br>You can insert up to five Audio Units, too.</span>
-    <span class="ja">Mac の音を LUFS と VU で。<br>AU も最大5枚まで挿せます。</span>
-  </p>
+<section class="head">
+  <div>
+    <div class="k">App for macOS</div>
+    <h1>LUFSBar Pro</h1>
+    <p>Your Mac's audio in LUFS and VU, by the notch or in the menu bar.</p>
+  </div>
   <div class="cta">
-    <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener"><span class="en">Buy — $13</span><span class="ja">購入する — $13</span></a>
-    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/lufsbar-pro/releases/latest/download/LUFSBarPro.pkg"><span class="en">Try 14 days free</span><span class="ja">14日間ためす</span></a>
-  </div>
-  <p class="fine">macOS 14.4+ · Apple silicon &amp; Intel · <span class="en">Signed &amp; notarized</span><span class="ja">署名・公証済み</span></p>
-
-  <!-- A drawing of the app rather than a screenshot: sharp at any size, and
-       it behaves like the app where it counts. The notch opens into the
-       panel, the title closes it, and Bypass, M / S / I, Save Ref, the VU
-       button and In notch do what they do in the app. -->
-  <div class="demo">
-    <div class="screen" id="screen">
-      <div class="menubar"><div class="apps" id="apps"><span>Music</span><span>File</span><span>Edit</span></div><div class="items"><button class="mbitem" id="mbitem" aria-expanded="false" aria-controls="panel">−14.6 LUFS</button><div class="status">Tue 21 Oct 9:41</div></div></div>
-      <div class="ear l" id="earL"></div><div class="ear r" id="earR"></div>
-      <div class="drop" id="drop">
-        <button class="pill" id="pill" aria-expanded="false" aria-controls="panel">−14.6 LUFS</button>
-        <div class="panel" id="panel">
-          <div class="ph"><button class="title" id="collapse">⌃ LUFSBar Pro</button><span class="acts"><button class="gauge" id="needles" aria-pressed="false" aria-label="VU meters" title="Switch between the loudness targets and the VU meters"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.4 12.6A6.2 6.2 0 1 1 12.6 12.6"/><path d="M8 9.4 5.2 5.6"/><path d="M8 3.6v1.2M11.9 5.2l-.9.8M13 9h-1.2M3 9h1.2"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg></button><span class="icons" aria-hidden="true">↺ ⚙ ⏻</span></span></div>
-          <div class="pbody">
-            <div>
-              <div class="readings">
-                <div class="r"><div class="t">M</div><div class="v" id="vM"></div><div class="u">LUFS</div></div>
-                <div class="r"><div class="t">S</div><div class="v" id="vS"></div><div class="u">LUFS<b id="dS"></b></div></div>
-                <div class="r"><div class="t">I</div><div class="v" id="vI"></div><div class="u">LUFS<b id="dI"></b></div></div>
-                <div class="r"><div class="t">TP</div><div class="v" id="vT"></div><div class="u">dBTP<b id="dT"></b></div></div>
-              </div>
-              <div class="detail" id="detail">
-              <div class="tg">
-                <div>
-                  <div class="lbl">Loudness targets</div>
-                  <div class="grid">
-                    <span class="n">Apple Music</span><span class="n">Spotify</span><span class="n">YouTube</span><span class="n">R128</span>
-                    <span id="tA"></span><span id="tS"></span><span id="tY"></span><span id="tR"></span>
-                  </div>
-                </div>
-                <div class="refs"><button class="ibtn" id="saveRef">Save Ref</button><button class="ibtn" id="clearRef" hidden>Clear</button></div>
-              </div>
-              <div class="st">
-                <span class="lbl">Short-term</span>
-                <div><div class="bar"><i id="bar"></i></div><div class="scale"><span>−36</span><span>−30</span><span>−24</span><span>−18</span><span>−12</span><span>−6</span></div></div>
-              </div>
-              <div class="vus" id="vus" aria-hidden="true">
-                <div class="vum"><div class="face"><svg id="vuL"></svg></div></div>
-                <div class="vum"><div class="face"><svg id="vuR"></svg></div></div>
-              </div>
-              </div>
-            </div>
-            <div class="rack">
-              <div class="lbl">Inserts</div>
-              <div class="slot"><span class="dot"></span>Equalizer</div>
-              <div class="slot"><span class="dot"></span>Compressor</div>
-              <div class="slot"><span class="dot"></span>Limiter</div>
-              <div class="slot empty"><span class="dot"></span></div>
-              <div class="slot empty"><span class="dot"></span></div>
-            </div>
-          </div>
-          <div class="pf">
-            <div class="seg" role="group" aria-label="Shown in the notch"><button data-m="M">M</button><button data-m="S" class="on">S</button><button data-m="I">I</button></div>
-            <span class="chip">Compact</span><button class="chip on" id="notchChip" aria-pressed="true">In notch</button><span class="chip on">Audio path</span>
-            <button class="chip" id="bypass" aria-pressed="false">Bypass</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="say"><span class="k"><span class="en">A drawing of the app</span><span class="ja">画面はイメージです</span></span></div>
+    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/lufsbar-pro/releases/latest/download/LUFSBarPro.pkg">Try 14 days free</a>
   </div>
 </section>
 
-<section class="three">
-  <div>
-    <div class="k">01 · <span class="en">Notch or menu bar</span><span class="ja">ノッチ／メニューバー</span></div>
-    <h3><span class="en">Notch or menu bar.</span><span class="ja">ノッチにも、メニューバーにも。</span></h3>
-    <p><span class="en">On a Mac with a notch, the reading sits beside it. Without one, or with In notch off, it goes in the menu bar. Click it for the full panel.</span><span class="ja">ノッチのある Mac ではノッチの横に。ノッチの無い Mac や In notch をオフにしたときはメニューバーに出ます。クリックで詳細なパネルが開きます。</span></p>
-  </div>
-  <div>
-    <div class="k">02 · <span class="en">Inserts</span><span class="ja">インサート</span></div>
-    <h3><span class="en">Five Audio Units, no driver.</span><span class="ja">AU を5枚。ドライバ不要。</span></h3>
-    <p><span class="en">Pick them from a menu and they run on the sound your Mac is playing. No virtual audio device, no routing.</span><span class="ja">メニューから選ぶだけで、Mac が鳴らしている音に挿さります。仮想オーディオデバイスもルーティングも要りません。</span></p>
-  </div>
-  <div>
-    <div class="k">03 · <span class="en">Output</span><span class="ja">出力</span></div>
-    <h3><span class="en">Switch outputs, not your DAW.</span><span class="ja">DAW はそのまま、出力だけ変える。</span></h3>
-    <p><span class="en">Set Output to your DAW's interface and turn on Audio path, then change your Mac's output as usual. Your DAW's sound goes with it.</span><span class="ja">Output を DAW のインターフェースにして Audio path を ON にしたら、Mac の出力をいつもどおり切り替えるだけ。DAW の音も付いてきます。</span></p>
-  </div>
-</section>
+<figure class="shot hero">
+  <div class="stage"><img src="img/panel.png" width="996" height="432" decoding="async" alt="The LUFSBar Pro panel open under the notch: M −16.7, S −16.6 and I −17.3 LUFS, True Peak −6.3 dBTP, and the loudness targets"></div>
+</figure>
 
-<section class="buy" id="buy">
-  <div>
-    <div class="k"><span class="en">One licence</span><span class="ja">ライセンス</span></div>
+<div class="body">
+  <div class="about">
+    <h2>By the notch or in the menu bar</h2>
+    <p>On a Mac with a notch, the reading sits beside it; without one, it goes in the menu bar. Click it for the full panel: M, S, I and True Peak against your targets, or left and right VU meters.</p>
+    <figure class="shot small">
+      <div class="stage"><img src="img/vu.png" width="996" height="432" loading="lazy" decoding="async" alt="The same panel with the VU meters: both needles near 0 VU"></div>
+    </figure>
+
+    <h2>Five Audio Units, no driver</h2>
+    <p>Turn on Audio path and pick up to five Audio Units from a menu: they run on the sound your Mac is playing. No virtual audio device, no routing.</p>
+
+    <h2>Switch outputs, not your DAW</h2>
+    <p>Set Output to your DAW's interface and turn on Audio path. Then change your Mac's output as usual, and your DAW's sound goes with it.</p>
+  </div>
+
+  <aside class="box" id="buy">
+    <div class="k">One licence</div>
     <div class="price">$13</div>
-    <ul>
-      <li><span class="en">One-time</span><span class="ja">買い切り</span></li>
-      <li><span class="en">5 Macs</span><span class="ja">5台まで</span></li>
-      <li><span class="en">No subscription</span><span class="ja">サブスクなし</span></li>
-      <li><span class="en">Free updates</span><span class="ja">無料アップデート</span></li>
-    </ul>
-  </div>
-  <div class="side">
-    <p><span class="en">Every feature, free for 14 days. No account.<br>When the trial ends, metering stops and the sound keeps playing.</span><span class="ja">14日間、すべての機能を試せます。アカウントは要りません。<br>トライアルが終了すると計測は停止しますが、音はそのまま鳴り続けます。</span></p>
-    <div class="cta" style="margin-top:0">
-      <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener"><span class="en">Buy — $13</span><span class="ja">購入する — $13</span></a>
-      <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/lufsbar-pro/releases/latest/download/LUFSBarPro.pkg"><span class="en">Download the trial</span><span class="ja">トライアルをダウンロード</span></a>
-    </div>
-  </div>
-</section>
+    <p class="terms"><span>One-time</span> · <span>5 Macs</span> · <span>No subscription</span> · <span>Free updates</span></p>
+    <a class="btn solid big" href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener">Buy — $13</a>
+    <p class="trial">Every feature, free for 14 days. No account.</p>
+    <a class="btn ghost big dl" href="https://github.com/tokyomeltdown/lufsbar-pro/releases/latest/download/LUFSBarPro.pkg">Download the trial</a>
+    <dl>
+      <div><dt>Version</dt><dd><span id="ver">1.1</span> · <a href="https://github.com/tokyomeltdown/lufsbar-pro/releases" target="_blank" rel="noopener">Release notes</a></dd></div>
+      <div><dt>Inserts</dt><dd>Audio Units (v2 &amp; v3)<br>No VST or AAX</dd></div>
+      <div><dt>Meter</dt><dd>BS.1770-4 · EBU R128<br>True Peak · VU</dd></div>
+      <div><dt>System</dt><dd>macOS 14.4 or later<br>Apple silicon &amp; Intel<br>Signed &amp; notarized</dd></div>
+    </dl>
+    <p class="eula"><a href="eula/">Licence agreement</a></p>
+  </aside>
+</div>
 
-<section class="spec">
-  <div>
-    <div class="k"><span class="en">Formats</span><span class="ja">形式</span></div>
-    <div class="v">Audio Units</div>
-    <p><span class="en">AUv2 and AUv3, including those that run out of process. No VST or AAX.</span><span class="ja">AUv2・AUv3 に対応（プロセス外で動くものも）。VST・AAX は非対応。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">System</span><span class="ja">動作環境</span></div>
-    <div class="v">macOS 14.4+</div>
-    <p><span class="en">Apple silicon &amp; Intel. Signed and notarized.</span><span class="ja">Apple silicon・Intel。署名・公証済み。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">Meter</span><span class="ja">計測</span></div>
-    <div class="v">BS.1770-4</div>
-    <p><span class="en">EBU R128, M / S / I and True Peak, plus left and right VU meters. The same libebur128 engine as the free LUFSBar.</span><span class="ja">EBU R128・M / S / I と True Peak、左右の VU メーター。エンジンは無料版と同じ libebur128。</span></p>
-  </div>
-  <div>
-    <div class="k"><span class="en">Privacy</span><span class="ja">プライバシー</span></div>
-    <div class="v"><span class="en">Offline</span><span class="ja">オフライン</span></div>
-    <p><span class="en">Audio is never stored. The only connection is licence activation.</span><span class="ja">音は保存しません。通信はライセンス認証だけです。</span></p>
-  </div>
-</section>
-
-<p class="free"><a href="https://tokyomeltdown.github.io/LUFSBar/" target="_blank" rel="noopener"><span class="en">See the free LUFSBar →</span><span class="ja">無料の LUFSBar を見る →</span></a></p>
+<p class="more"><a href="https://tokyomeltdown.github.io/LUFSBar/" target="_blank" rel="noopener">See the free LUFSBar →</a></p>
 
 </main>
 
 <footer>
  <div class="wrap">
   <div class="links">
-    <a href="eula/"><span class="en">Licence</span><span class="ja">使用許諾</span></a>
-    <a href="https://tokyomeltdown.github.io/LUFSBar/" target="_blank" rel="noopener"><span class="en">LUFSBar (free)</span><span class="ja">LUFSBar（無料版）</span></a>
+    <a href="eula/">Licence</a>
+    <a href="https://tokyomeltdown.github.io/LUFSBar/" target="_blank" rel="noopener">LUFSBar (free)</a>
     <a href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener">Gumroad</a>
     <a href="https://tokyomeltdown.github.io" target="_blank" rel="noopener">tokyomeltdown</a>
     <a href="https://x.com/tokyomeltdownJP" target="_blank" rel="noopener" aria-label="X (@tokyomeltdownJP)"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
   </div>
-  <p>© 2026 tokyomeltdown · <span class="en">Payments handled by Gumroad. Contains libebur128 (MIT). Apple, Mac, macOS and Audio Units are trademarks of Apple Inc.</span><span class="ja">決済は Gumroad が処理します。libebur128（MIT）を同梱。Apple、Mac、macOS、Audio Units は Apple Inc. の商標です。</span></p>
+  <p>© 2026 tokyomeltdown · Payments handled by Gumroad. Contains libebur128 (MIT). Apple, Apple Music, Mac, macOS and Audio Units are trademarks of Apple Inc. Spotify and YouTube are trademarks of their respective owners.</p>
  </div>
 </footer>
 
 <script>
 (function(){
-  function setLang(l){
-    document.body.className='lang-'+l;
-    document.documentElement.lang=l;
-    document.getElementById('btn-en').classList.toggle('on',l==='en');
-    document.getElementById('btn-ja').classList.toggle('on',l==='ja');
-    document.getElementById('btn-en').setAttribute('aria-pressed',String(l==='en'));
-    document.getElementById('btn-ja').setAttribute('aria-pressed',String(l==='ja'));
-    try{localStorage.setItem('lufsbarpro-lang',l);}catch(e){}
-  }
-  document.getElementById('btn-en').onclick=function(){setLang('en')};
-  document.getElementById('btn-ja').onclick=function(){setLang('ja')};
-  var saved=null;
-  try{saved=localStorage.getItem('lufsbarpro-lang');}catch(e){}
-  setLang(saved||((navigator.language||'').indexOf('ja')===0?'ja':'en'));
+  "use strict";
 
-  // The demo. Two sets of figures, through the chain and bypassed, with a
-  // little movement on Momentary and Short-term so it reads as live.
-  var through={M:-14.2,S:-14.6,I:-14.9,T:-1.1}, dry={M:-16.6,S:-16.9,I:-17.2,T:-3.6};
-  // Name, target, and whether it is a delivery spec (R128), as in the app.
-  var targets=[['tA',-16,false],['tS',-14,false],['tY',-14,false],['tR',-23,true]];
-  var open=false, bypassed=false, metric='S', ref=null, now={};
-  var screen=document.getElementById('screen'), drop=document.getElementById('drop'), panel=document.getElementById('panel');
-  var pill=document.getElementById('pill'), byp=document.getElementById('bypass');
-  var saveRef=document.getElementById('saveRef'), clearRef=document.getElementById('clearRef');
-  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function f(x){return (x<0?'\u2212':'+')+Math.abs(x).toFixed(1)}
-  function pad(t){return ('     '+t).slice(-5)}
-  function $(id){return document.getElementById(id)}
-  function draw(jitter){
-    var v=bypassed?dry:through, j=function(){return jitter&&!calm?(Math.random()-.5)*0.6:0};
-    now={M:v.M+j()*1.4,S:v.S+j()*0.4,I:v.I,T:v.T};
-    $('vM').textContent=pad(f(now.M)); $('vS').textContent=pad(f(now.S));
-    $('vI').textContent=pad(f(now.I)); $('vT').textContent=pad(f(now.T));
-    pill.textContent=$('mbitem').textContent=f(now[metric])+' LUFS';
-    // Deltas sit beside the unit and only once a reference is saved, as in the app.
-    [['dS','S'],['dI','I'],['dT','T']].forEach(function(d){$(d[0]).textContent=ref?f(now[d[1]]-ref[d[1]]):''});
-    targets.forEach(function(t){
-      var el=$(t[0]), off=now.I-t[1], ok;
-      // A streaming service only turns a track down, so at or under its level
-      // is OK and above it shows how far it would come down; R128 is a
-      // delivery spec and is OK within a decibel.
-      if(t[2]){ok=Math.abs(off)<=1;el.textContent=ok?'OK':f(off)}
-      else{ok=off<=0.05;el.textContent=ok?'OK':'\u2212'+off.toFixed(1)}
-      el.className=ok?'ok':'warn';
-    });
-    $('bar').style.width=Math.max(0,Math.min(1,(now.S+36)/30))*100+'%';
-    if(vuOn) run();
-  }
-
-  // The VU meters, drawn from the app's own geometry and colours
-  // (VUMeterView.swift: VUShape, VUFaceBack, VUNeedle, VUColors).
-  var detail=$('detail'), vus=$('vus'), needlesBtn=$('needles'), vuOn=false;
-  var VU={span:Math.PI/6,lo:-20,hi:3,pin:1.07,
-    labels:[[-20,'20'],[-10,'10'],[-7,'7'],[-5,'5'],[-3,'3'],[0,'0'],[3,'+3']],
-    ticks:[-20,-15,-10,-7,-5,-4,-3,-2,-1,0,1,2,3],
-    ink:'#2b3238',over:'#c86a4f',centre:'#c0c2c5',edge:'#b0b4b8'};
-  var FONT='-apple-system,BlinkMacSystemFont,sans-serif';
-  function amp(db){return Math.pow(10,db/20)}
-  // The scale is linear in voltage. Positions run 0 at -20 to 1 at +3; rest is
-  // where no voltage would put the needle, left of -20.
-  var LO=amp(VU.lo), HI=amp(VU.hi), REST=-LO/(HI-LO);
-  function scalePos(db){return (amp(db)-LO)/(HI-LO)}
-  // A face w x h: 16 above the arc for the figures, 20 clear at each side.
-  function geo(w,h){var r=Math.max(10,(w/2-20)/Math.sin(VU.span));return {w:w,h:h,r:r,px:w/2,py:16+r}}
-  function pt(g,p,r){var a=-VU.span+2*VU.span*p;return [g.px+r*Math.sin(a),g.py-r*Math.cos(a)]}
-  function n2(x){return x.toFixed(2)}
-  function arcPath(g,p0,p1,r){var a=pt(g,p0,r),b=pt(g,p1,r);return 'M'+n2(a[0])+' '+n2(a[1])+'A'+n2(r)+' '+n2(r)+' 0 0 1 '+n2(b[0])+' '+n2(b[1])}
-  var faces=[];
-  function face(svg,n){
-    var w=svg.clientWidth,h=svg.clientHeight; if(!w||!h) return;
-    var g=geo(w,h),zero=scalePos(0),inner=g.r-0.55,blackOuter=g.r+0.55,redOuter=inner+3;
-    var s='<defs><radialGradient id="vf'+n+'" gradientUnits="userSpaceOnUse" cx="'+w/2+'" cy="'+h*0.7+'" r="'+Math.max(w,h)*0.55+'">'
-      +'<stop offset="0" stop-color="'+VU.centre+'"/><stop offset="1" stop-color="'+VU.edge+'"/></radialGradient>'
-      +'<linearGradient id="vt'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'
-      +'<rect width="'+w+'" height="'+h+'" fill="url(#vf'+n+')"/><rect width="'+w+'" height="7" fill="url(#vt'+n+')"/>'
-      +'<path d="'+arcPath(g,0,zero,g.r)+'" fill="none" stroke="'+VU.ink+'" stroke-width="1.1"/>'
-      // The red band grows outward from the black line's inner edge.
-      +'<path d="'+arcPath(g,zero,1,inner+1.5)+'" fill="none" stroke="'+VU.over+'" stroke-width="3"/>';
-    VU.ticks.forEach(function(db){
-      var p=scalePos(db), major=VU.labels.some(function(l){return l[0]===db});
-      var a=pt(g,p,inner), b=pt(g,p,(db>=0?redOuter:blackOuter)+(major?5:3.5));
-      s+='<line x1="'+n2(a[0])+'" y1="'+n2(a[1])+'" x2="'+n2(b[0])+'" y2="'+n2(b[1])+'" stroke="'+(db>0?VU.over:VU.ink)+'" stroke-width="1"/>';
-    });
-    VU.labels.forEach(function(l){
-      var c=pt(g,scalePos(l[0]),(l[0]>=0?redOuter:blackOuter)+10);
-      s+='<text x="'+n2(c[0])+'" y="'+n2(c[1])+'" fill="'+(l[0]>0?VU.over:VU.ink)+'" font-size="8" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="'+FONT+'">'+l[1]+'</text>';
-    });
-    var apex=g.py-g.r;
-    s+='<text x="'+n2(g.px+0.3)+'" y="'+n2(apex+(h-apex)*0.56)+'" fill="'+VU.ink+'" fill-opacity=".82" font-size="11" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="'+FONT+'">VU</text>'
-      +'<path class="needle" fill="'+VU.ink+'"/>';
-    svg.innerHTML=s;
-    faces[n]={g:g,needle:svg.querySelector('.needle')};
-    placeNeedle(n);
-  }
-  // Tapered from the bottom edge of the face (1.9) to a fine tip (1.0) just past the arc.
-  function placeNeedle(ch){
-    var f=faces[ch]; if(!f) return;
-    var g=f.g,p=Math.min(Math.max((x[ch]-LO)/(HI-LO),REST),VU.pin),t=pt(g,p,g.r+5);
-    var dx=t[0]-g.px,dy=t[1]-g.py,len=Math.max(Math.sqrt(dx*dx+dy*dy),1),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
-    var e=(g.py-g.h)/Math.max(-uy,0.01),bx=g.px+ux*e,by=g.py+uy*e;
-    f.needle.setAttribute('d','M'+n2(bx+nx*.95)+' '+n2(by+ny*.95)+'L'+n2(t[0]+nx*.5)+' '+n2(t[1]+ny*.5)
-      +'L'+n2(t[0]-nx*.5)+' '+n2(t[1]-ny*.5)+'L'+n2(bx-nx*.95)+' '+n2(by-ny*.95)+'Z');
-  }
-  // The movement, as NeedleMeter: second order, 99 % in 300 ms with a 1.25 %
-  // overshoot (damping 0.8127, natural frequency 13.512 rad/s). x is each
-  // needle in units of the 0 VU level.
-  var Z=0.8127, W=13.512, x=[0,0], v=[0,0], wobble=[0,0], nextWobble=0, last=0, raf=0;
-  // Where the needles sit against Momentary, from the signed 1.1 app: a steady
-  // tone reading -18.0 LUFS put them a little under 0 VU with 0 VU at -18 dBFS.
-  // The demo sets 0 VU at -14 dBFS (a choice in the app's Settings): at the
-  // default -18 its mastered figures would hold the needles on the pins.
-  var HEADROOM=14;
-  function goal(ch){return amp(now.M+HEADROOM-0.3+(ch?-0.4:0)+wobble[ch])}
-  function step(t){
-    raf=0; if(!vuOn||!open) return;
-    var dt=last?Math.min(0.05,(t-last)/1000):0; last=t;
-    if(!calm&&t>nextWobble){wobble=[(Math.random()-.5)*1.4,(Math.random()-.5)*1.4];nextWobble=t+150}
-    for(var ch=0;ch<2;ch++){
-      if(calm){x[ch]=goal(ch);v[ch]=0}
-      else for(var n=Math.max(1,Math.ceil(dt/0.004)),hs=dt/n,i=0;i<n;i++){
-        v[ch]+=(W*W*(goal(ch)-x[ch])-2*Z*W*v[ch])*hs; x[ch]+=v[ch]*hs;
-      }
-      placeNeedle(ch);
-    }
-    if(!calm&&seen&&!document.hidden) raf=requestAnimationFrame(step);
-  }
-  // Only while the meters can be seen: a frame asked for while the panel is
-  // closed would hold raf and keep later calls from starting the needles.
-  function run(){if(!raf&&open&&vuOn){last=0;raf=requestAnimationFrame(step)}}
-  // Out of sight the needles drop to rest, and rise again when shown, as in the app.
-  function rest(){x=[0,0];v=[0,0];faces.forEach(function(f,ch){placeNeedle(ch)})}
-  function drawFaces(){if(vuOn){face($('vuL'),0);face($('vuR'),1)}}
-  needlesBtn.onclick=function(){
-    vuOn=!vuOn; needlesBtn.classList.toggle('on',vuOn); needlesBtn.setAttribute('aria-pressed',String(vuOn));
-    detail.classList.toggle('vu',vuOn); vus.setAttribute('aria-hidden',String(!vuOn));
-    detail.querySelector('.tg').inert=vuOn; detail.querySelector('.st').inert=vuOn;
-    rest(); drawFaces(); run();
-  };
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&vuOn) run()});
-  // Geometry. Both shapes are centred on the camera. Closed: the strip is
-  // the camera's width (about an eighth of the screen on a real Mac) plus
-  // room either side, with the reading in the room on the left. Open: the
-  // panel, kept inside the screen. The screen keeps the open height either
-  // way, so opening it does not move the page.
-  var apps=document.getElementById('apps');
-  function size(){
-    var W=screen.clientWidth, c=W/2;
-    var w=Math.min(620,W-24); panel.style.width=w+'px';
-    var camW=Math.max(70,Math.min(150,W*0.123)), stripW=camW+2*112, stripL=c-stripW/2;
-    var appsR=apps.offsetWidth&&getComputedStyle(apps).visibility!=='hidden'?apps.getBoundingClientRect().right-screen.getBoundingClientRect().left+14:12;
-    // Inside the screen first; clear of the app names when there is room, and
-    // when there is not (a narrow window), the names step aside while it is open.
-    var openL=Math.max(12,c-w/2);
-    screen.classList.toggle('crowded',open&&inNotch&&openL<appsR);
-    if(open){drop.style.left=openL+'px';drop.style.width=w+'px';drop.style.height=panel.offsetHeight+'px'}
-    else if(inNotch){drop.style.left=stripL+'px';drop.style.width=stripW+'px';drop.style.height='30px'}
-    var L=open?openL:stripL, R=L+(open?w:stripW);
-    $('earL').style.left=(L-6)+'px'; $('earR').style.left=R+'px';
-    // Room for the floating panel under the menu bar, the same in either place.
-    screen.style.height=Math.max(300,panel.offsetHeight+56)+'px';
-    drawFaces();
-  }
-  function setOpen(o){
-    open=o; drop.classList.toggle('open',o); pill.setAttribute('aria-expanded',String(o)); $('mbitem').setAttribute('aria-expanded',String(o));
-    // A closed panel's controls are out of sight, so they are out of reach too.
-    panel.inert=!o;
-    size();
-    rest(); if(o&&vuOn) run();
-  }
-  pill.onclick=function(){setOpen(true)};
-  $('mbitem').onclick=function(){setOpen(!open)};
-  // In notch, as in the app: off, the reading moves to the menu bar and the
-  // panel opens as a window under it; switching closes the panel either way.
-  var inNotch=true, notchChip=$('notchChip');
-  notchChip.onclick=function(){
-    inNotch=!inNotch; notchChip.classList.toggle('on',inNotch); notchChip.setAttribute('aria-pressed',String(inNotch));
-    screen.classList.toggle('menu',!inNotch); drop.classList.toggle('float',!inNotch);
-    setOpen(false);
-    // The chip has just gone out of reach with the panel; focus goes to the
-    // reading in its new place, which is what opens the panel again.
-    (inNotch?pill:$('mbitem')).focus();
-  };
-  $('collapse').onclick=function(){setOpen(false)};
-  byp.onclick=function(){
-    bypassed=!bypassed; byp.classList.toggle('on',bypassed); byp.setAttribute('aria-pressed',String(bypassed));
-    drop.classList.toggle('bypassed',bypassed); draw(false);
-  };
-  document.querySelectorAll('.seg button').forEach(function(b){
-    b.onclick=function(){metric=b.dataset.m;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});draw(false)};
-  });
-  saveRef.onclick=function(){ref={S:now.S,I:now.I,T:now.T};saveRef.textContent='Update Ref';clearRef.hidden=false;draw(false);size()};
-  clearRef.onclick=function(){ref=null;saveRef.textContent='Save Ref';clearRef.hidden=true;draw(false);size()};
-  window.addEventListener('resize',size);
-  panel.inert=true;
-  screen.classList.add('still');
-  // The demo opens on the VU meters, a view the app keeps once chosen.
-  needlesBtn.onclick();
-  draw(false); size();
-  requestAnimationFrame(function(){requestAnimationFrame(function(){screen.classList.remove('still')})});
-  // The readings only move while the demo is on screen.
-  var seen=true;
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&vuOn) run()}).observe(screen);
-  if(!calm) setInterval(function(){if(seen&&!document.hidden) draw(true)},400);
-
+  /* ------------------------------------------------ the trial download */
   // The browser's own confirmation before the package downloads. The version and size are written here by hand:
-  // change them with each release (Finder's size, in decimal units).
-  var DL={version:'1.1',size:'1.1 MB'};
+  // change them with each release (Finder's size). The version also fills the purchase box.
+  var DL = { version: '1.1', size: '1.1 MB' };
+  document.getElementById('ver').textContent = DL.version;
   document.querySelectorAll('a.dl').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var ja=document.body.classList.contains('lang-ja');
-      var msg=ja
-        ?'LUFSBarPro.pkg（LUFSBar Pro '+DL.version+'・約 '+DL.size+'）をダウンロードしますか？'
-        :'Download LUFSBarPro.pkg (LUFSBar Pro '+DL.version+', about '+DL.size+')?';
-      if(!window.confirm(msg)) e.preventDefault();
+    a.addEventListener('click', function(e){
+      var msg = 'Download LUFSBarPro.pkg (LUFSBar Pro ' + DL.version + ', about ' + DL.size + ')?';
+      if (!window.confirm(msg)) e.preventDefault();
     });
   });
 })();
