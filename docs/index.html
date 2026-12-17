@@ -90,6 +90,12 @@ a{color:inherit;text-decoration:none}
 .box dd a:hover{border-color:var(--ink)}
 .box .eula{font-size:12.5px;color:var(--muted);margin-top:14px}
 .box .eula a{border-bottom:1px solid rgba(245,245,247,.25)}
+/* The Mac App Store edition sits below the Gumroad licence, apart from it:
+   the terms above (5 Macs, the trial) are the Gumroad edition's only. */
+.box .mas{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.box .mas .badge{display:inline-block;margin:10px 0}
+.box .mas .badge img{display:block;height:40px;width:auto}
+.box .mas p{color:var(--muted);font-size:12.5px;margin-top:10px}
 
 .more{margin:72px 0 0;color:var(--sub);font-size:15px}
 .more a{border-bottom:1px solid rgba(245,245,247,.3)}
@@ -165,6 +171,11 @@ footer a:hover{color:var(--ink)}
       <div><dt>System</dt><dd>macOS 14.4 or later<br>Apple silicon &amp; Intel<br>Signed &amp; notarized</dd></div>
     </dl>
     <p class="eula"><a href="eula/">Licence agreement</a></p>
+    <div class="mas">
+      <a class="badge" href="https://apps.apple.com/app/id6836734739" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-mac-app-store/black/en-us" alt="Download on the Mac App Store"></a>
+      <p>macOS 26 or later · No trial · Not available in the EU or mainland China</p>
+      <p>For some third-party Audio Units, macOS asks before opening them, once per version of the app. Licences don't carry over between the two editions.</p>
+    </div>
   </aside>
 </div>
 
@@ -176,12 +187,14 @@ footer a:hover{color:var(--ink)}
  <div class="wrap">
   <div class="links">
     <a href="eula/">Licence</a>
+    <a href="privacy/">Privacy</a>
+    <a href="mailto:tokyomeltdown.ai@gmail.com">Support</a>
     <a href="https://tokyomeltdown.github.io/LUFSBar/" target="_blank" rel="noopener">LUFSBar (free)</a>
     <a href="https://tokyomeltdown.gumroad.com/l/lufsbarpro" target="_blank" rel="noopener">Gumroad</a>
     <a href="https://tokyomeltdown.github.io" target="_blank" rel="noopener">tokyomeltdown</a>
     <a href="https://x.com/tokyomeltdownJP" target="_blank" rel="noopener" aria-label="X (@tokyomeltdownJP)"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
   </div>
-  <p>© 2026 tokyomeltdown · Payments handled by Gumroad. Contains libebur128 (MIT). Apple, Apple Music, Mac, macOS and Audio Units are trademarks of Apple Inc. Spotify and YouTube are trademarks of their respective owners.</p>
+  <p>© 2026 tokyomeltdown · Gumroad edition payments handled by Gumroad. Contains libebur128 (MIT). Apple, the Apple logo, Apple Music, Mac, macOS and Audio Units are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Mac App Store is a service mark of Apple Inc. Spotify and YouTube are trademarks of their respective owners.</p>
  </div>
 </footer>
 
